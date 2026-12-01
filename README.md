@@ -1,9 +1,9 @@
-# Code Seal
+# Code-Seal
 
 [![standard-readme compliant](https://img.shields.io/badge/readme%20style-standard-brightgreen.svg?style=flat-square)](https://github.com/RichardLitt/standard-readme)
 TODO: Put more badges here.
 
-Code Seal is a data integrity ETL process that uses common vendor solutions to model out enterprise technology entities into a consistent and usable format called a 'deployable asset'.
+tech skill demo for Harmonyze software engineer position
 
 TODO: Fill out this long description.
 
@@ -22,7 +22,8 @@ TODO: Fill out this long description.
 
 ## Background
 
-<img width="1920" height="1080" alt="preview_scene3_v2" src="https://github.com/user-attachments/assets/f2dcf06c-cd2d-4bb4-9ffe-eacc305451a3" />
+Multi-Tenant environments are complex and often lack a standardized dataset that properly represents deployable application services.
+
 
 
 

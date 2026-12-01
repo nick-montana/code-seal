@@ -1,7 +1,7 @@
 import { getDynatraceServiceEntities } from './dynatrace';
 import { getGitHubOrgAlphaRepos, getGitHubOrgBetaRepos } from './github';
 import { getNewRelicEntities } from './newrelic';
-import { getOpenShiftNamespaces } from './openshift';
+import { getOpenShiftClusters, getOpenShiftNamespaces, getOpenShiftWorkloads } from './openshift';
 import { getServiceNowCmdbServices } from './servicenow';
 
 interface LoadJob {
@@ -23,13 +23,16 @@ const LOAD_JOBS: LoadJob[] = [
     run: async () => (await getGitHubOrgAlphaRepos()).length + (await getGitHubOrgBetaRepos()).length,
   },
   { name: 'openshift', run: async () => (await getOpenShiftNamespaces()).length },
+  { name: 'openshift-clusters', run: async () => (await getOpenShiftClusters()).length },
+  { name: 'openshift-workloads', run: async () => (await getOpenShiftWorkloads()).length },
   { name: 'newrelic', run: async () => (await getNewRelicEntities()).length },
   { name: 'dynatrace', run: async () => (await getDynatraceServiceEntities()).length },
   { name: 'servicenow', run: async () => (await getServiceNowCmdbServices()).length },
 ];
 
 /**
- * Runs every load job one at a time: github, openshift, newrelic, dynatrace, servicenow.
+ * Runs every load job one at a time: github, openshift, openshift-clusters,
+ * openshift-workloads, newrelic, dynatrace, servicenow.
  *
  * A failing job is logged and recorded in the results, and the remaining jobs
  * still run, so one bad source does not block the others.
